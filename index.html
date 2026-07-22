@@ -330,6 +330,36 @@
             50% { transform: scale(1.1); }
         }
 
+        /* ----- СТИЛИ ДЛЯ РОЗ И СЕРДЦА ----- */
+        .rose-heart {
+            text-align: center;
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: #ff4d7a;
+            background: linear-gradient(135deg, #fff0f5, #ffe6ec);
+            padding: 30px 20px;
+            border-radius: 40px;
+            margin: 15px 0;
+            font-family: 'Segoe UI', 'Quicksand', sans-serif;
+            letter-spacing: 1px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .rose-heart br {
+            display: block;
+            content: "";
+            margin: 2px 0;
+        }
+
+        .roses-line {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: #d43f6b;
+            word-break: break-all;
+            font-family: 'Segoe UI', 'Quicksand', sans-serif;
+        }
+
         /* ----- МИЛЫЕ КОТЯТА ----- */
         .kittens {
             display: flex;
@@ -433,6 +463,24 @@
             .card-image {
                 max-width: 240px;
             }
+            .rose-heart {
+                font-size: 1.2rem;
+                padding: 20px 10px;
+                white-space: normal;
+            }
+            .roses-line {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .rose-heart {
+                font-size: 1rem;
+                padding: 15px 8px;
+            }
+            .roses-line {
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
@@ -460,22 +508,24 @@
                 🎀 сегодня твой особенный день 🎀
             </div>
 
-            <!-- КАРТИНКА (теперь внутри карточки) -->
+            <!-- КАРТИНКА -->
             <div class="card-image">
                 <img src="kit.webp" alt="Милый котёнок">
             </div>
 
             <button class="btn-pink" id="celebrateBtn">
-                <i>🎂</i> Нажми на меня !
+                <i>🎂</i> Нажми на меня!
             </button>
 
-            <!-- ПОЗДРАВЛЕНИЕ -->
+            <!-- ПОЗДРАВЛЕНИЕ С РОЗАМИ -->
             <div class="birthday-message" id="birthdayMessage">
                 <span class="emoji-big">🎉🎈🎁</span>
                 <h2>С 16-летием тебя 🥳</h2>
                 <p>❤️ довольно простой подарок, но надеюсь тебе понравится ❤️</p>
-                <p style="font-size: 1rem; margin-top: 8px; background: none; border: none; backdrop-filter: none; color: #ac5b6e;">
-                    вот специально для тебя 101 роза: 🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
+                
+                <!-- 101 РОЗА -->
+                <div class="roses-line">
+                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
@@ -486,9 +536,10 @@
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
                     🌹
+                </div>
 
-                    также вот для тебя сердечко из роз:
-                    <div style="text-align: center; font-size: 1.6rem; line-height: 1.6; color: #ff4d7a; background: linear-gradient(135deg, #fff0f5, #ffe6ec); padding: 30px 20px; border-radius: 40px;">
+                <!-- СЕРДЦЕ ИЗ РОЗ -->
+                <div class="rose-heart">
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹<br>
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹<br>
                     🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹<br>
@@ -503,9 +554,9 @@
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🌹🌹🌹🌹🌹🌹🌹🌹<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🌹🌹🌹🌹🌹<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🌹🌹🌹<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🌹<br>
-                    </div>
-                </p>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🌹
+                </div>
+
                 <div style="margin-top: 12px; font-size: 2rem; letter-spacing: 6px;">
                     🎀✨🩷✨🎀
                 </div>
@@ -523,7 +574,7 @@
                     <span class="cat-emoji">🐾</span> С днём рождения!
                 </div>
                 <div class="kitten-item">
-                    <span class="cat-emoji">😺</span> !
+                    <span class="cat-emoji">😺</span> Ура!
                 </div>
                 <div class="kitten-item">
                     <span class="cat-emoji">🐈‍⬛</span> Мяу! 🎂
