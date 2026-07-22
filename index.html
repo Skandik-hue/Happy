@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>С 16-летием! 🎂</title>
+    <style>
+        /* ----- БАЗОВЫЙ СБРОС И ГЛОБАЛЬНЫЕ СТИЛИ ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            background: #b0b0b0; /* СЕРЫЙ ФОН */
+            transition: background 1.2s ease;
+            padding: 16px;
+            margin: 0;
+        }
+
+        /* Когда всё активировано — фон становится нежно-розовым */
+        body.celebrate {
+            background: #fdeff2;
+            background-image: radial-gradient(circle at 20% 30%, #ffe6ea 0%, #fcd1d9 100%);
+        }
+
+        /* ----- ОСНОВНАЯ КАРТОЧКА (милый фон) ----- */
+        .card {
+            max-width: 640px;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.6);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 56px;
+            padding: 40px 28px 48px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15),
+                        0 0 0 2px rgba(255, 255, 255, 0.5) inset;
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.6s ease,
+                        background 0.8s ease,
+                        backdrop-filter 0.8s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0; /* сначала скрыта, появляется после клика */
+            transform: scale(0.92) translateY(18px);
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1),
+                        transform 0.9s cubic-bezier(0.23, 1, 0.32, 1),
+                        background 0.8s ease,
+                        backdrop-filter 0.8s ease,
+                        box-shadow 0.6s ease;
+            pointer-events: none; /* пока не появилась — не кликабельная */
+        }
+
+        .card.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(255, 140, 170, 0.25),
+                        0 0 0 2px #ffe2ec inset,
+                        0 0 0 4px #fff5f8 inset;
+        }
+
+        /* Декоративные элементы внутри карточки */
+        .card::before {
+            content: "🌸 ✿ 🌷 ✿ 🌸";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            font-size: 24px;
+            letter-spacing: 18px;
+            opacity: 0.12;
+            color: #ff8aa1;
+            pointer-events: none;
+            white-space: nowrap;
+            transform: rotate(-4deg) scale(1.2);
+        }
+
+        .card::after {
+            content: "♥ ♡ ♥ ♡ ♥";
+            position: absolute;
+            bottom: 10px;
+            right: 0;
+            font-size: 28px;
+            opacity: 0.08;
+            color: #ff7b94;
+            pointer-events: none;
+            transform: rotate(6deg) scale(1.4);
+        }
+
+        /* ----- КОНТЕНТ ----- */
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Заголовок */
+        .greeting {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #aa4a5e;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 12px rgba(255, 120, 160, 0.2);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
+        }
+
+        .card.show .greeting {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .greeting span {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .sub-greeting {
+            font-size: 1.1rem;
+            color: #b05a6e;
+            background: rgba(255, 220, 230, 0.5);
+            backdrop-filter: blur(2px);
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            border: 1px solid #ffc1d2;
+            box-shadow: 0 2px 10px rgba(255, 130, 160, 0.1);
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.7s ease 0.35s, transform 0.7s ease 0.35s;
+        }
+
+        .card.show .sub-greeting {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- КНОПКА (внутри карточки) ----- */
+        .btn-pink {
+            background: #ff8da1;
+            border: none;
+            border-radius: 60px;
+            padding: 18px 44px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #fff6f8;
+            box-shadow: 0 12px 28px rgba(255, 80, 120, 0.3),
+                        0 0 0 2px #ffb6c8 inset,
+                        0 0 0 4px #ffeef2 inset;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 0.6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+            margin: 12px 0 24px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(16px) scale(0.96);
+            transition: opacity 0.7s ease 0.45s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s, background 0.3s, box-shadow 0.3s;
+        }
+
+        .card.show .btn-pink {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .btn-pink:hover {
+            transform: scale(1.04) translateY(-3px);
+            background: #ff7a92;
+            box-shadow: 0 18px 36px rgba(255, 60, 110, 0.4),
+                        0 0 0 3px #ff9fb6 inset;
+            color: white;
+        }
+
+        .btn-pink:active {
+            transform: scale(0.95);
+            box-shadow: 0 6px 16px rgba(255, 60, 110, 0.4);
+        }
+
+        .btn-pink i {
+            font-size: 1.8rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.3));
+        }
+
+        /* ----- ПОЗДРАВЛЕНИЕ (появляется после клика на кнопку) ----- */
+        .birthday-message {
+            margin-top: 28px;
+            padding: 20px 16px;
+            background: rgba(255, 235, 240, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 48px;
+            border: 1px solid #ffc8d6;
+            box-shadow: 0 10px 28px rgba(255, 120, 150, 0.15);
+            opacity: 0;
+            transform: translateY(20px) scale(0.94);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .birthday-message.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        .birthday-message h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #a13e54;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c44a62, #ff7b94);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .birthday-message p {
+            font-size: 1.2rem;
+            color: #6b3d4a;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 10px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+            border: 1px solid #ffb8cc;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .birthday-message .emoji-big {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 12px rgba(255, 70, 120, 0.2));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ----- МИЛЫЕ КОТЯТА (появляются после клика на кнопку) ----- */
+        .kittens {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(16px) scale(0.9);
+            transition: opacity 0.7s ease 0.3s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+            pointer-events: none;
+        }
+
+        .kittens.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .kitten-item {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 8px 16px 8px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ffc8d6;
+            font-size: 1rem;
+            color: #6b3d4a;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(255, 100, 130, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .kitten-item:hover {
+            transform: scale(1.04) rotate(-2deg);
+        }
+
+        .kitten-item .cat-emoji {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        /* ----- ПЕРВАЯ КНОПКА (серая) — ВСТРЕЧАЕТ ПРИ ОТКРЫТИИ ----- */
+        .btn-start {
+            background: #ffffff;
+            border: none;
+            border-radius: 60px;
+            padding: 20px 48px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #444;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10),
+                        0 0 0 2px #d0d0d0 inset,
+                        0 0 0 4px #f0f0f0 inset;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 0.8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-start:hover {
+            transform: scale(1.04) translateY(-3px);
+            background: #f8f8f8;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-start:active {
+            transform: scale(0.95);
+        }
+
+        .btn-start i {
+            font-size: 2rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.05));
+        }
+
+        /* Скрываем стартовую кнопку после клика */
+        .btn-start.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* ----- Плавающие сердечки (декор) ----- */
+        .floating-hearts {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.08;
+            color: #ff6f8a;
+            pointer-events: none;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            display: block;
+            animation: floatHearts 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0.8); opacity: 0.2; }
+            100% { transform: translate(30px, -30px) rotate(20deg) scale(1.2); opacity: 0.6; }
+        }
+
+        /* ----- АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ ----- */
+        @media (max-width: 480px) {
+            .card {
+                padding: 32px 16px 36px;
+                border-radius: 40px;
+            }
+            .greeting {
+                font-size: 1.8rem;
+            }
+            .btn-pink {
+                font-size: 1.3rem;
+                padding: 14px 28px;
+            }
+            .btn-start {
+                font-size: 1.4rem;
+                padding: 16px 32px;
+            }
+            .birthday-message h2 {
+                font-size: 1.8rem;
+            }
+            .birthday-message p {
+                font-size: 1rem;
+            }
+            .kitten-item {
+                font-size: 0.9rem;
+                padding: 6px 12px 6px 10px;
+            }
+            .kitten-item .cat-emoji {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- СТАРТОВАЯ КНОПКА (серая, белая) -->
+    <button class="btn-start" id="startBtn">
+        <i>🐾</i> Нажми меня
+    </button>
+
+    <!-- ОСНОВНАЯ КАРТОЧКА (появляется после клика) -->
+    <div class="card" id="mainCard">
+        <div class="floating-hearts">
+            <span style="top: 10%; left: 5%;">🌸</span>
+            <span style="bottom: 15%; right: 8%;">🌷</span>
+            <span style="top: 30%; right: 12%;">🩷</span>
+            <span style="bottom: 25%; left: 10%;">✨</span>
+            <span style="top: 60%; left: 70%;">🌺</span>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                <span>🌸 Привет, именинник!</span>
+            </div>
+            <div class="sub-greeting">
+                🎀 сегодня твой особенный день 🎀
+            </div>
+
+            <!-- КНОПКА "НАЖМИ МЕНЯ" (розовая) -->
+            <button class="btn-pink" id="celebrateBtn">
+                <i>🎂</i> Нажми меня!
+            </button>
+
+            <!-- ПОЗДРАВЛЕНИЕ -->
+            <div class="birthday-message" id="birthdayMessage">
+                <span class="emoji-big">🎉🎈🎁</span>
+                <h2>С 16-летием! 🥳</h2>
+                <p>❤️ Ты чудесный человек! ❤️</p>
+                <p style="font-size: 1rem; margin-top: 8px; background: none; border: none; backdrop-filter: none; color: #ac5b6e;">
+                    Пусть всё будет 🌟 ярко-розово и счастливо!
+                </p>
+                <div style="margin-top: 12px; font-size: 2rem; letter-spacing: 6px;">
+                    🎀✨🩷✨🎀
+                </div>
+            </div>
+
+            <!-- МИЛЫЕ КОТЯТА -->
+            <div class="kittens" id="kittensContainer">
+                <div class="kitten-item">
+                    <span class="cat-emoji">🐱</span> Мур-мур!
+                </div>
+                <div class="kitten-item">
+                    <span class="cat-emoji">🐈</span> Ты лучший!
+                </div>
+                <div class="kitten-item">
+                    <span class="cat-emoji">🐾</span> С днём рождения!
+                </div>
+                <div class="kitten-item">
+                    <span class="cat-emoji">😺</span> Ура!
+                </div>
+                <div class="kitten-item">
+                    <span class="cat-emoji">🐈‍⬛</span> Мяу! 🎂
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Элементы
+            const startBtn = document.getElementById('startBtn');
+            const mainCard = document.getElementById('mainCard');
+            const celebrateBtn = document.getElementById('celebrateBtn');
+            const birthdayMsg = document.getElementById('birthdayMessage');
+            const kittensContainer = document.getElementById('kittensContainer');
+            const body = document.body;
+
+            // --- СОЗДАЁМ АУДИО (музыка) ---
+            // Используем Web Audio API для генерации простой приятной мелодии (без внешних файлов)
+            let audioContext = null;
+            let isMusicPlaying = false;
+
+            function playCelebrationMusic() {
+                try {
+                    if (audioContext === null) {
+                        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+
+                    // Если музыка уже играет — не создаём новый поток
+                    if (isMusicPlaying) return;
+
+                    // Генерация мелодии (8 нот в мажоре)
+                    const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 783.99, 880.00, 987.77];
+                    const durations = [0.3, 0.3, 0.3, 0.4, 0.3, 0.3, 0.4, 0.6];
+                    let startTime = audioContext.currentTime + 0.1;
+
+                    notes.forEach((freq, index) => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+
+                        // Огибающая (плавный старт/затухание)
+                        gain.gain.setValueAtTime(0.01, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index]);
+
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + durations[index]);
+
+                        startTime += durations[index] + 0.08;
+                    });
+
+                    isMusicPlaying = true;
+
+                    // Через 6 секунд сбрасываем флаг, чтобы можно было запустить снова (если нужно)
+                    setTimeout(() => {
+                        isMusicPlaying = false;
+                    }, 7000);
+
+                } catch (e) {
+                    console.log('Музыка не воспроизвелась (возможно, браузер блокирует):', e);
+                }
+            }
+
+            // --- ОБРАБОТЧИК ДЛЯ СТАРТОВОЙ КНОПКИ ---
+            startBtn.addEventListener('click', function(e) {
+                // 1. Прячем стартовую кнопку
+                startBtn.classList.add('hidden');
+
+                // 2. Показываем карточку с плавной анимацией
+                mainCard.classList.add('show');
+
+                // 3. Меняем фон страницы на розовый (плавно)
+                body.classList.add('celebrate');
+
+                // 4. Включаем музыку
+                playCelebrationMusic();
+
+                // 5. Небольшой бонус: если музыка не заиграла с первого раза (из-за политики автономных видео),
+                //    можно попробовать ещё раз через небольшую задержку.
+                setTimeout(() => {
+                    if (!isMusicPlaying) {
+                        playCelebrationMusic();
+                    }
+                }, 400);
+            });
+
+            // --- ОБРАБОТЧИК ДЛЯ РОЗОВОЙ КНОПКИ (поздравление + котята) ---
+            celebrateBtn.addEventListener('click', function(e) {
+                // Показываем поздравление (если ещё не показано)
+                if (!birthdayMsg.classList.contains('show')) {
+                    birthdayMsg.classList.add('show');
+                } else {
+                    // Если уже показано — перезапускаем анимацию
+                    birthdayMsg.classList.remove('show');
+                    setTimeout(() => {
+                        birthdayMsg.classList.add('show');
+                    }, 20);
+                }
+
+                // Показываем котят (если ещё не показаны)
+                if (!kittensContainer.classList.contains('show')) {
+                    kittensContainer.classList.add('show');
+                } else {
+                    // Перезапускаем анимацию котят
+                    kittensContainer.classList.remove('show');
+                    setTimeout(() => {
+                        kittensContainer.classList.add('show');
+                    }, 20);
+                }
+
+                // Эффект нажатия на кнопку
+                celebrateBtn.style.transform = 'scale(0.94)';
+                celebrateBtn.style.boxShadow = '0 6px 20px rgba(255, 60, 110, 0.6)';
+                setTimeout(() => {
+                    celebrateBtn.style.transform = 'scale(1)';
+                    celebrateBtn.style.boxShadow = '0 12px 28px rgba(255, 80, 120, 0.3), 0 0 0 2px #ffb6c8 inset, 0 0 0 4px #ffeef2 inset';
+                }, 200);
+
+                // Меняем текст кнопки
+                celebrateBtn.innerHTML = '🎉 Ура! 🎉';
+
+                // Включаем музыку (если ещё не играет)
+                if (!isMusicPlaying) {
+                    playCelebrationMusic();
+                } else {
+                    // Если уже играет — можно "освежить" мелодию
+                    // сбросим флаг и запустим заново
+                    isMusicPlaying = false;
+                    setTimeout(() => {
+                        playCelebrationMusic();
+                    }, 150);
+                }
+            });
+
+            // (Опционально) Если пользователь кликнул на карточку, но музыка не заиграла — пробуем ещё
+            // Это помогает на мобильных устройствах, где нужно взаимодействие с пользователем.
+            document.addEventListener('click', function() {
+                if (mainCard.classList.contains('show') && !isMusicPlaying) {
+                    playCelebrationMusic();
+                }
+            }, { once: false });
+
+            console.log('🌸 С днём рождения! Желаем счастья и милых котят! 🐱');
+        })();
+    </script>
+</body>
+</html>
