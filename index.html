@@ -13,22 +13,21 @@
         }
 
         body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
-            background: #b0b0b0; /* СЕРЫЙ ФОН */
-            transition: background 1.2s ease;
-            padding: 16px;
-            margin: 0;
-        }
+            background: #b0b0b0; /* СЕРЫЙ ФОН (можно убрать) */
+            background-image: url('kit.webp'); /* ← ДОБАВЬ СВОЮ */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* остальные стили... */
+            }
 
-        /* Когда всё активировано — фон становится нежно-розовым */
-        body.celebrate {
-            background: #fdeff2;
-            background-image: radial-gradient(circle at 20% 30%, #ffe6ea 0%, #fcd1d9 100%);
-        }
+/* И фон после нажатия кнопки: */
+body.celebrate {
+    background-image: url('kit.webp'); /* ← СВОЯ КАРТИНКА */
+    background-size: cover;
+    background-position: center;
+    /* остальные стили... */
+               }
 
         /* ----- ОСНОВНАЯ КАРТОЧКА (милый фон) ----- */
         .card {
@@ -496,23 +495,23 @@
 
             function playCelebrationMusic() {
                 try {
-                    if (audioContext === null) {
-                        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                    }
-
-                    // Если музыка уже играет — не создаём новый поток
-                    if (isMusicPlaying) return;
-
-                    // Генерация мелодии (8 нот в мажоре)
-                    const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 783.99, 880.00, 987.77];
-                    const durations = [0.3, 0.3, 0.3, 0.4, 0.3, 0.3, 0.4, 0.6];
-                    let startTime = audioContext.currentTime + 0.1;
-
-                    notes.forEach((freq, index) => {
-                        const osc = audioContext.createOscillator();
-                        const gain = audioContext.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.value = freq;
+                    // СОЗДАЁМ АУДИО-ЭЛЕМЕНТ
+                    const audio = new Audio();
+                    // УКАЖИ ПУТЬ К СВОЕМУ MP3-ФАЙЛУ
+                    audio.src = 'deti-online.com_-_happy-birthday-to-you.mp3'; // ← ЗАМЕНИ НА СВОЙ ФАЙЛ
+                    audio.volume = 0.7; // ГРОМКОСТЬ (0-1)
+                    audio.loop = false; // true = зациклить, false = один раз
+                    audio.play();
+        
+                    audio.onended = function() {
+                        isMusicPlaying = false;
+                    };
+        
+        isMusicPlaying = true;
+    } catch (e) {
+        console.log('Ошибка музыки:', e);
+    }
+}
 
                         // Огибающая (плавный старт/затухание)
                         gain.gain.setValueAtTime(0.01, startTime);
