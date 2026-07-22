@@ -13,23 +13,28 @@
         }
 
         body {
-            background: #b0b0b0; /* СЕРЫЙ ФОН (можно убрать) */
-            background-image: url('kit.webp'); /* ← ДОБАВЬ СВОЮ */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            background: #b0b0b0;
+            background-image: url('kit.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            /* остальные стили... */
-            }
+            transition: background 1.2s ease;
+            padding: 16px;
+            margin: 0;
+        }
 
-/* И фон после нажатия кнопки: */
-body.celebrate {
-    background-image: url('kit.webp'); /* ← СВОЯ КАРТИНКА */
-    background-size: cover;
-    background-position: center;
-    /* остальные стили... */
-               }
+        body.celebrate {
+            background-image: url('kit.webp');
+            background-size: cover;
+            background-position: center;
+        }
 
-        /* ----- ОСНОВНАЯ КАРТОЧКА (милый фон) ----- */
+        /* ----- ОСНОВНАЯ КАРТОЧКА ----- */
         .card {
             max-width: 640px;
             width: 100%;
@@ -41,20 +46,16 @@ body.celebrate {
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15),
                         0 0 0 2px rgba(255, 255, 255, 0.5) inset;
             text-align: center;
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        box-shadow 0.6s ease,
-                        background 0.8s ease,
-                        backdrop-filter 0.8s ease;
             position: relative;
             overflow: hidden;
-            opacity: 0; /* сначала скрыта, появляется после клика */
+            opacity: 0;
             transform: scale(0.92) translateY(18px);
             transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1),
                         transform 0.9s cubic-bezier(0.23, 1, 0.32, 1),
                         background 0.8s ease,
                         backdrop-filter 0.8s ease,
                         box-shadow 0.6s ease;
-            pointer-events: none; /* пока не появилась — не кликабельная */
+            pointer-events: none;
         }
 
         .card.show {
@@ -69,7 +70,7 @@ body.celebrate {
                         0 0 0 4px #fff5f8 inset;
         }
 
-        /* Декоративные элементы внутри карточки */
+        /* Декоративные элементы */
         .card::before {
             content: "🌸 ✿ 🌷 ✿ 🌸";
             position: absolute;
@@ -97,13 +98,11 @@ body.celebrate {
             transform: rotate(6deg) scale(1.4);
         }
 
-        /* ----- КОНТЕНТ ----- */
         .content {
             position: relative;
             z-index: 2;
         }
 
-        /* Заголовок */
         .greeting {
             font-size: 2.2rem;
             font-weight: 600;
@@ -153,7 +152,6 @@ body.celebrate {
             transform: translateY(0);
         }
 
-        /* ----- КНОПКА (внутри карточки) ----- */
         .btn-pink {
             background: #ff8da1;
             border: none;
@@ -203,7 +201,6 @@ body.celebrate {
             filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.3));
         }
 
-        /* ----- ПОЗДРАВЛЕНИЕ (появляется после клика на кнопку) ----- */
         .birthday-message {
             margin-top: 28px;
             padding: 20px 16px;
@@ -265,7 +262,6 @@ body.celebrate {
             50% { transform: scale(1.1); }
         }
 
-        /* ----- МИЛЫЕ КОТЯТА (появляются после клика на кнопку) ----- */
         .kittens {
             display: flex;
             flex-wrap: wrap;
@@ -309,7 +305,6 @@ body.celebrate {
             line-height: 1;
         }
 
-        /* ----- ПЕРВАЯ КНОПКА (серая) — ВСТРЕЧАЕТ ПРИ ОТКРЫТИИ ----- */
         .btn-start {
             background: #ffffff;
             border: none;
@@ -348,7 +343,6 @@ body.celebrate {
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.05));
         }
 
-        /* Скрываем стартовую кнопку после клика */
         .btn-start.hidden {
             opacity: 0;
             transform: scale(0.8);
@@ -356,7 +350,6 @@ body.celebrate {
             transition: opacity 0.5s ease, transform 0.5s ease;
         }
 
-        /* ----- Плавающие сердечки (декор) ----- */
         .floating-hearts {
             position: absolute;
             font-size: 2rem;
@@ -382,7 +375,6 @@ body.celebrate {
             100% { transform: translate(30px, -30px) rotate(20deg) scale(1.2); opacity: 0.6; }
         }
 
-        /* ----- АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ ----- */
         @media (max-width: 480px) {
             .card {
                 padding: 32px 16px 36px;
@@ -416,12 +408,10 @@ body.celebrate {
     </style>
 </head>
 <body>
-    <!-- СТАРТОВАЯ КНОПКА (серая, белая) -->
     <button class="btn-start" id="startBtn">
         <i>🐾</i> Нажми меня
     </button>
 
-    <!-- ОСНОВНАЯ КАРТОЧКА (появляется после клика) -->
     <div class="card" id="mainCard">
         <div class="floating-hearts">
             <span style="top: 10%; left: 5%;">🌸</span>
@@ -439,12 +429,10 @@ body.celebrate {
                 🎀 сегодня твой особенный день 🎀
             </div>
 
-            <!-- КНОПКА "НАЖМИ МЕНЯ" (розовая) -->
             <button class="btn-pink" id="celebrateBtn">
                 <i>🎂</i> Нажми меня!
             </button>
 
-            <!-- ПОЗДРАВЛЕНИЕ -->
             <div class="birthday-message" id="birthdayMessage">
                 <span class="emoji-big">🎉🎈🎁</span>
                 <h2>С 16-летием! 🥳</h2>
@@ -457,7 +445,6 @@ body.celebrate {
                 </div>
             </div>
 
-            <!-- МИЛЫЕ КОТЯТА -->
             <div class="kittens" id="kittensContainer">
                 <div class="kitten-item">
                     <span class="cat-emoji">🐱</span> Мур-мур!
@@ -480,7 +467,6 @@ body.celebrate {
 
     <script>
         (function() {
-            // Элементы
             const startBtn = document.getElementById('startBtn');
             const mainCard = document.getElementById('mainCard');
             const celebrateBtn = document.getElementById('celebrateBtn');
@@ -488,72 +474,32 @@ body.celebrate {
             const kittensContainer = document.getElementById('kittensContainer');
             const body = document.body;
 
-            // --- СОЗДАЁМ АУДИО (музыка) ---
-            // Используем Web Audio API для генерации простой приятной мелодии (без внешних файлов)
-            let audioContext = null;
             let isMusicPlaying = false;
 
             function playCelebrationMusic() {
                 try {
-                    // СОЗДАЁМ АУДИО-ЭЛЕМЕНТ
                     const audio = new Audio();
-                    // УКАЖИ ПУТЬ К СВОЕМУ MP3-ФАЙЛУ
-                    audio.src = 'deti-online.com_-_happy-birthday-to-you.mp3'; // ← ЗАМЕНИ НА СВОЙ ФАЙЛ
-                    audio.volume = 0.7; // ГРОМКОСТЬ (0-1)
-                    audio.loop = false; // true = зациклить, false = один раз
+                    audio.src = 'deti-online.com_-_happy-birthday-to-you.mp3';
+                    audio.volume = 0.7;
+                    audio.loop = false;
                     audio.play();
-        
+                    
                     audio.onended = function() {
                         isMusicPlaying = false;
                     };
-        
-        isMusicPlaying = true;
-    } catch (e) {
-        console.log('Ошибка музыки:', e);
-    }
-}
-
-                        // Огибающая (плавный старт/затухание)
-                        gain.gain.setValueAtTime(0.01, startTime);
-                        gain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.05);
-                        gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index]);
-
-                        osc.connect(gain);
-                        gain.connect(audioContext.destination);
-                        osc.start(startTime);
-                        osc.stop(startTime + durations[index]);
-
-                        startTime += durations[index] + 0.08;
-                    });
-
+                    
                     isMusicPlaying = true;
-
-                    // Через 6 секунд сбрасываем флаг, чтобы можно было запустить снова (если нужно)
-                    setTimeout(() => {
-                        isMusicPlaying = false;
-                    }, 7000);
-
                 } catch (e) {
-                    console.log('Музыка не воспроизвелась (возможно, браузер блокирует):', e);
+                    console.log('Ошибка музыки:', e);
                 }
             }
 
-            // --- ОБРАБОТЧИК ДЛЯ СТАРТОВОЙ КНОПКИ ---
             startBtn.addEventListener('click', function(e) {
-                // 1. Прячем стартовую кнопку
                 startBtn.classList.add('hidden');
-
-                // 2. Показываем карточку с плавной анимацией
                 mainCard.classList.add('show');
-
-                // 3. Меняем фон страницы на розовый (плавно)
                 body.classList.add('celebrate');
-
-                // 4. Включаем музыку
                 playCelebrationMusic();
 
-                // 5. Небольшой бонус: если музыка не заиграла с первого раза (из-за политики автономных видео),
-                //    можно попробовать ещё раз через небольшую задержку.
                 setTimeout(() => {
                     if (!isMusicPlaying) {
                         playCelebrationMusic();
@@ -561,31 +507,25 @@ body.celebrate {
                 }, 400);
             });
 
-            // --- ОБРАБОТЧИК ДЛЯ РОЗОВОЙ КНОПКИ (поздравление + котята) ---
             celebrateBtn.addEventListener('click', function(e) {
-                // Показываем поздравление (если ещё не показано)
                 if (!birthdayMsg.classList.contains('show')) {
                     birthdayMsg.classList.add('show');
                 } else {
-                    // Если уже показано — перезапускаем анимацию
                     birthdayMsg.classList.remove('show');
                     setTimeout(() => {
                         birthdayMsg.classList.add('show');
                     }, 20);
                 }
 
-                // Показываем котят (если ещё не показаны)
                 if (!kittensContainer.classList.contains('show')) {
                     kittensContainer.classList.add('show');
                 } else {
-                    // Перезапускаем анимацию котят
                     kittensContainer.classList.remove('show');
                     setTimeout(() => {
                         kittensContainer.classList.add('show');
                     }, 20);
                 }
 
-                // Эффект нажатия на кнопку
                 celebrateBtn.style.transform = 'scale(0.94)';
                 celebrateBtn.style.boxShadow = '0 6px 20px rgba(255, 60, 110, 0.6)';
                 setTimeout(() => {
@@ -593,15 +533,11 @@ body.celebrate {
                     celebrateBtn.style.boxShadow = '0 12px 28px rgba(255, 80, 120, 0.3), 0 0 0 2px #ffb6c8 inset, 0 0 0 4px #ffeef2 inset';
                 }, 200);
 
-                // Меняем текст кнопки
                 celebrateBtn.innerHTML = '🎉 Ура! 🎉';
 
-                // Включаем музыку (если ещё не играет)
                 if (!isMusicPlaying) {
                     playCelebrationMusic();
                 } else {
-                    // Если уже играет — можно "освежить" мелодию
-                    // сбросим флаг и запустим заново
                     isMusicPlaying = false;
                     setTimeout(() => {
                         playCelebrationMusic();
@@ -609,8 +545,6 @@ body.celebrate {
                 }
             });
 
-            // (Опционально) Если пользователь кликнул на карточку, но музыка не заиграла — пробуем ещё
-            // Это помогает на мобильных устройствах, где нужно взаимодействие с пользователем.
             document.addEventListener('click', function() {
                 if (mainCard.classList.contains('show') && !isMusicPlaying) {
                     playCelebrationMusic();
