@@ -1,673 +1,1154 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>С 16-летием! 🎂</title>
-    <style>
-        /* ----- БАЗОВЫЙ СБРОС И ГЛОБАЛЬНЫЕ СТИЛИ ----- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
-            background: #b0b0b0;
-            transition: background 1.2s ease;
-            padding: 16px;
-            margin: 0;
-        }
+<meta charset="UTF-8">
 
-        body.celebrate {
-            background: #fdeff2;
-            background-image: radial-gradient(circle at 20% 30%, #ffe6ea 0%, #fcd1d9 100%);
-        }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        /* ----- ОСНОВНАЯ КАРТОЧКА ----- */
-        .card {
-            max-width: 640px;
-            width: 100%;
-            background: rgba(255, 240, 245, 0.6);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border-radius: 56px;
-            padding: 40px 28px 48px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15),
-                        0 0 0 2px rgba(255, 255, 255, 0.5) inset;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: scale(0.92) translateY(18px);
-            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1),
-                        transform 0.9s cubic-bezier(0.23, 1, 0.32, 1),
-                        background 0.8s ease,
-                        backdrop-filter 0.8s ease,
-                        box-shadow 0.6s ease;
-            pointer-events: none;
-        }
+<title>💖 С Днём Рождения пупс! 💖</title>
 
-        .card.show {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            pointer-events: auto;
-            background: rgba(255, 240, 245, 0.7);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 20px 50px rgba(255, 140, 170, 0.25),
-                        0 0 0 2px #ffe2ec inset,
-                        0 0 0 4px #fff5f8 inset;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        /* Декоративные элементы */
-        .card::before {
-            content: "🌸 ✿ 🌷 ✿ 🌸";
-            position: absolute;
-            top: -10px;
-            left: 0;
-            width: 100%;
-            font-size: 24px;
-            letter-spacing: 18px;
-            opacity: 0.12;
-            color: #ff8aa1;
-            pointer-events: none;
-            white-space: nowrap;
-            transform: rotate(-4deg) scale(1.2);
-        }
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
 
-        .card::after {
-            content: "♥ ♡ ♥ ♡ ♥";
-            position: absolute;
-            bottom: 10px;
-            right: 0;
-            font-size: 28px;
-            opacity: 0.08;
-            color: #ff7b94;
-            pointer-events: none;
-            transform: rotate(6deg) scale(1.4);
-        }
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-        .content {
-            position: relative;
-            z-index: 2;
-        }
+<style>
 
-        /* ----- КАРТИНКА ВНУТРИ КАРТОЧКИ ----- */
-        .card-image {
-            margin: 8px auto 20px;
-            max-width: 320px;
-            width: 100%;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 8px 32px rgba(255, 100, 130, 0.25);
-            opacity: 0;
-            transform: translateY(16px) scale(0.95);
-            transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
-            border: 3px solid rgba(255, 255, 255, 0.6);
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        .card.show .card-image {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+html{
+    scroll-behavior:smooth;
+}
 
-        .card-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+body{
 
-        /* ----- ЗАГОЛОВКИ ----- */
-        .greeting {
-            font-size: 2.2rem;
-            font-weight: 600;
-            color: #aa4a5e;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-            text-shadow: 0 4px 12px rgba(255, 120, 160, 0.2);
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
-        }
+    font-family:'Comfortaa',sans-serif;
 
-        .card.show .greeting {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    overflow-x:hidden;
 
-        .greeting span {
-            display: inline-block;
-            animation: float 3s ease-in-out infinite;
-        }
+    min-height:100vh;
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
+    display:flex;
 
-        .sub-greeting {
-            font-size: 1.1rem;
-            color: #b05a6e;
-            background: rgba(255, 220, 230, 0.5);
-            backdrop-filter: blur(2px);
-            display: inline-block;
-            padding: 6px 24px;
-            border-radius: 60px;
-            margin-bottom: 12px;
-            border: 1px solid #ffc1d2;
-            box-shadow: 0 2px 10px rgba(255, 130, 160, 0.1);
-            font-weight: 400;
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.7s ease 0.35s, transform 0.7s ease 0.35s;
-        }
+    justify-content:center;
 
-        .card.show .sub-greeting {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    align-items:center;
 
-        /* ----- КНОПКИ ----- */
-        .btn-pink {
-            background: #ff8da1;
-            border: none;
-            border-radius: 60px;
-            padding: 18px 44px;
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #fff6f8;
-            box-shadow: 0 12px 28px rgba(255, 80, 120, 0.3),
-                        0 0 0 2px #ffb6c8 inset,
-                        0 0 0 4px #ffeef2 inset;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            letter-spacing: 0.6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            backdrop-filter: blur(4px);
-            margin: 12px 0 24px;
-            position: relative;
-            opacity: 0;
-            transform: translateY(16px) scale(0.96);
-            transition: opacity 0.7s ease 0.45s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s, background 0.3s, box-shadow 0.3s;
-        }
+    padding:25px;
 
-        .card.show .btn-pink {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+    background:
+    linear-gradient(rgba(255,182,193,.60),rgba(255,192,203,.75)),
+    url("https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=1800&q=80");
 
-        .btn-pink:hover {
-            transform: scale(1.04) translateY(-3px);
-            background: #ff7a92;
-            box-shadow: 0 18px 36px rgba(255, 60, 110, 0.4),
-                        0 0 0 3px #ff9fb6 inset;
-            color: white;
-        }
+    background-size:cover;
 
-        .btn-pink:active {
-            transform: scale(0.95);
-            box-shadow: 0 6px 16px rgba(255, 60, 110, 0.4);
-        }
+    background-position:center;
 
-        .btn-pink i {
-            font-size: 1.8rem;
-            line-height: 1;
-            filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.3));
-        }
+    background-attachment:fixed;
 
-        .btn-start {
-            background: #ffffff;
-            border: none;
-            border-radius: 60px;
-            padding: 20px 48px;
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #444;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10),
-                        0 0 0 2px #d0d0d0 inset,
-                        0 0 0 4px #f0f0f0 inset;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            letter-spacing: 0.8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            backdrop-filter: blur(4px);
-            position: relative;
-            z-index: 10;
-        }
+}
 
-        .btn-start:hover {
-            transform: scale(1.04) translateY(-3px);
-            background: #f8f8f8;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
-        }
+.card{
 
-        .btn-start:active {
-            transform: scale(0.95);
-        }
+    width:100%;
+    max-width:850px;
 
-        .btn-start i {
-            font-size: 2rem;
-            line-height: 1;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.05));
-        }
+    background:rgba(255,255,255,.88);
 
-        .btn-start.hidden {
-            opacity: 0;
-            transform: scale(0.8);
-            pointer-events: none;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
+    backdrop-filter:blur(12px);
 
-        /* ----- ПОЗДРАВЛЕНИЕ ----- */
-        .birthday-message {
-            margin-top: 28px;
-            padding: 20px 16px;
-            background: rgba(255, 235, 240, 0.7);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border-radius: 48px;
-            border: 1px solid #ffc8d6;
-            box-shadow: 0 10px 28px rgba(255, 120, 150, 0.15);
-            opacity: 0;
-            transform: translateY(20px) scale(0.94);
-            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-            pointer-events: none;
-            visibility: hidden;
-        }
+    border-radius:35px;
 
-        .birthday-message.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-            visibility: visible;
-        }
+    padding:45px;
 
-        .birthday-message h2 {
-            font-size: 2.4rem;
-            font-weight: 700;
-            color: #a13e54;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #c44a62, #ff7b94);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+    text-align:center;
 
-        .birthday-message p {
-            font-size: 1.2rem;
-            color: #6b3d4a;
-            background: rgba(255, 255, 255, 0.4);
-            padding: 10px 18px;
-            border-radius: 60px;
-            display: inline-block;
-            backdrop-filter: blur(2px);
-            border: 1px solid #ffb8cc;
-            margin-top: 4px;
-            font-weight: 500;
-        }
+    box-shadow:0 20px 45px rgba(255,20,147,.25);
 
-        .birthday-message .emoji-big {
-            font-size: 2.8rem;
-            display: block;
-            margin-bottom: 6px;
-            filter: drop-shadow(0 4px 12px rgba(255, 70, 120, 0.2));
-            animation: pulse 2s infinite;
-        }
+    animation:fadeIn 1.2s;
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
+}
 
-        /* ----- СТИЛИ ДЛЯ РОЗ И СЕРДЦА ----- */
-        .rose-heart {
-            text-align: center;
-            font-size: 1.6rem;
-            line-height: 1.6;
-            color: #ff4d7a;
-            background: linear-gradient(135deg, #fff0f5, #ffe6ec);
-            padding: 30px 20px;
-            border-radius: 40px;
-            margin: 15px 0;
-            font-family: 'Segoe UI', 'Quicksand', sans-serif;
-            letter-spacing: 1px;
-            overflow-x: auto;
-            white-space: nowrap;
-        }
+@keyframes fadeIn{
 
-        .rose-heart br {
-            display: block;
-            content: "";
-            margin: 2px 0;
-        }
+0%{
+opacity:0;
+transform:translateY(40px);
+}
 
-        .roses-line {
-            font-size: 1.4rem;
-            line-height: 2;
-            color: #d43f6b;
-            word-break: break-all;
-            font-family: 'Segoe UI', 'Quicksand', sans-serif;
-        }
+100%{
+opacity:1;
+transform:translateY(0);
+}
 
-        /* ----- МИЛЫЕ КОТЯТА ----- */
-        .kittens {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 20px;
-            opacity: 0;
-            transform: translateY(16px) scale(0.9);
-            transition: opacity 0.7s ease 0.3s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
-            pointer-events: none;
-        }
+}
 
-        .kittens.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-        }
+.cat-title{
 
-        .kitten-item {
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(4px);
-            border-radius: 60px;
-            padding: 8px 16px 8px 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid #ffc8d6;
-            font-size: 1rem;
-            color: #6b3d4a;
-            font-weight: 500;
-            box-shadow: 0 4px 12px rgba(255, 100, 130, 0.1);
-            transition: transform 0.3s ease;
-        }
+font-size:55px;
 
-        .kitten-item:hover {
-            transform: scale(1.04) rotate(-2deg);
-        }
+margin-bottom:15px;
 
-        .kitten-item .cat-emoji {
-            font-size: 2.2rem;
-            line-height: 1;
-        }
+animation:floatCat 3s ease-in-out infinite;
 
-        /* ----- ПЛАВАЮЩИЕ СЕРДЕЧКИ ----- */
-        .floating-hearts {
-            position: absolute;
-            font-size: 2rem;
-            opacity: 0.08;
-            color: #ff6f8a;
-            pointer-events: none;
-            z-index: 0;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            overflow: hidden;
-        }
+}
 
-        .floating-hearts span {
-            position: absolute;
-            display: block;
-            animation: floatHearts 8s infinite alternate ease-in-out;
-        }
+@keyframes floatCat{
 
-        @keyframes floatHearts {
-            0% { transform: translate(0, 0) rotate(0deg) scale(0.8); opacity: 0.2; }
-            100% { transform: translate(30px, -30px) rotate(20deg) scale(1.2); opacity: 0.6; }
-        }
+0%,100%{
+transform:translateY(0px);
+}
 
-        /* ----- АДАПТИВНОСТЬ ----- */
-        @media (max-width: 480px) {
-            .card {
-                padding: 32px 16px 36px;
-                border-radius: 40px;
-            }
-            .greeting {
-                font-size: 1.8rem;
-            }
-            .btn-pink {
-                font-size: 1.3rem;
-                padding: 14px 28px;
-            }
-            .btn-start {
-                font-size: 1.4rem;
-                padding: 16px 32px;
-            }
-            .birthday-message h2 {
-                font-size: 1.8rem;
-            }
-            .birthday-message p {
-                font-size: 1rem;
-            }
-            .kitten-item {
-                font-size: 0.9rem;
-                padding: 6px 12px 6px 10px;
-            }
-            .kitten-item .cat-emoji {
-                font-size: 1.8rem;
-            }
-            .card-image {
-                max-width: 240px;
-            }
-            .rose-heart {
-                font-size: 1.2rem;
-                padding: 20px 10px;
-                white-space: normal;
-            }
-            .roses-line {
-                font-size: 1.1rem;
-            }
-        }
+50%{
+transform:translateY(-10px);
+}
 
-        @media (max-width: 380px) {
-            .rose-heart {
-                font-size: 1rem;
-                padding: 15px 8px;
-            }
-            .roses-line {
-                font-size: 0.9rem;
-            }
-        }
-    </style>
+}
+
+h1{
+
+font-size:3rem;
+
+color:#ff3f8e;
+
+margin-bottom:20px;
+
+}
+
+.age{
+
+font-size:4rem;
+
+font-weight:bold;
+
+color:#ff1493;
+
+margin-bottom:25px;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+
+}
+
+.message{
+
+font-size:1.18rem;
+
+line-height:1.9;
+
+color:#5a4450;
+
+margin-top:15px;
+
+}
+
+.footer{
+
+margin-top:40px;
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#ff4b95;
+
+}
+
+.hearts{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:999;
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-50px;
+
+font-size:24px;
+
+animation:fly linear forwards;
+
+opacity:.8;
+
+}
+
+@keyframes fly{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+/* ===========================
+   КОНВЕРТ
+=========================== */
+
+.envelope-container{
+
+margin-top:60px;
+
+text-align:center;
+
+}
+
+.envelope{
+
+position:relative;
+
+width:320px;
+
+height:210px;
+
+margin:35px auto;
+
+cursor:pointer;
+
+perspective:1000px;
+
+transition:.3s;
+
+}
+
+.envelope:hover{
+
+transform:scale(1.03);
+
+}
+
+.body-envelope{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+height:140px;
+
+background:#ff8eb8;
+
+border-radius:0 0 15px 15px;
+
+box-shadow:0 10px 25px rgba(255,105,180,.25);
+
+}
+
+.body-envelope::before{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background:#ff9bc2;
+
+clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+
+}
+
+.flap{
+
+position:absolute;
+
+top:0;
+
+width:100%;
+
+height:120px;
+
+background:#ff6fa8;
+
+clip-path:polygon(0 0,100% 0,50% 100%);
+
+transform-origin:top;
+
+transition:1s;
+
+z-index:5;
+
+}
+
+.letter{
+
+position:absolute;
+
+left:20px;
+
+bottom:20px;
+
+width:280px;
+
+height:170px;
+
+background:white;
+
+border-radius:15px;
+
+padding:20px;
+
+overflow:auto;
+
+transition:1s;
+
+z-index:1;
+
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+color:#555;
+
+}
+
+.letter h3{
+
+color:#ff4d93;
+
+margin-bottom:10px;
+
+}
+
+.envelope.open .letter{
+
+transform:translateY(-175px);
+
+}
+
+.envelope.open .flap{
+
+transform:rotateX(180deg);
+
+}
+
+.hint{
+
+margin-top:18px;
+
+color:#ff4d93;
+
+font-weight:bold;
+
+}
+
+/* ===========================
+   ПОДАРОК
+=========================== */
+
+.gift-section{
+
+margin-top:80px;
+
+text-align:center;
+
+}
+
+.gift-btn{
+
+padding:16px 34px;
+
+background:#ff4d9b;
+
+color:white;
+
+border:none;
+
+border-radius:40px;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.3s;
+
+font-family:inherit;
+
+box-shadow:0 8px 25px rgba(255,20,147,.3);
+
+}
+
+.gift-btn:hover{
+
+transform:scale(1.08);
+
+}
+
+.gift-box{
+
+position:relative;
+
+width:220px;
+
+height:220px;
+
+margin:45px auto;
+
+}
+
+.gift-base{
+
+position:absolute;
+
+bottom:0;
+
+width:220px;
+
+height:150px;
+
+background:#ff6ca8;
+
+border-radius:12px;
+
+}
+
+.gift-base::before{
+
+content:"";
+
+position:absolute;
+
+left:95px;
+
+width:30px;
+
+height:150px;
+
+background:white;
+
+}
+
+.gift-base::after{
+
+content:"";
+
+position:absolute;
+
+top:60px;
+
+width:220px;
+
+height:30px;
+
+background:white;
+
+}
+
+.gift-lid{
+
+position:absolute;
+
+top:0;
+
+width:220px;
+
+height:55px;
+
+background:#ff4f93;
+
+border-radius:12px;
+
+transition:1s;
+
+z-index:5;
+
+}
+
+.gift-lid::before{
+
+content:"🎀";
+
+position:absolute;
+
+left:50%;
+
+top:-20px;
+
+transform:translateX(-50%);
+
+font-size:42px;
+
+}
+
+.gift-surprise{
+
+opacity:0;
+
+transform:translateY(60px) scale(.5);
+
+transition:1s;
+
+}
+
+.gift-open .gift-lid{
+
+transform:translateY(-90px) rotate(-18deg);
+
+}
+
+.show{
+
+opacity:1;
+
+transform:translateY(-120px) scale(1);
+
+}
+
+.gift-surprise .cat{
+
+font-size:90px;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+/* ===========================
+   АДАПТАЦИЯ
+=========================== */
+
+@media(max-width:768px){
+
+.card{
+
+padding:28px;
+
+}
+
+h1{
+
+font-size:2.1rem;
+
+}
+
+.age{
+
+font-size:3rem;
+
+}
+
+.message{
+
+font-size:1rem;
+
+line-height:1.7;
+
+}
+
+.envelope{
+
+width:270px;
+
+height:190px;
+
+}
+
+.body-envelope{
+
+height:120px;
+
+}
+
+.flap{
+
+height:105px;
+
+}
+
+.letter{
+
+width:230px;
+
+left:20px;
+
+height:150px;
+
+font-size:14px;
+
+}
+
+.gift-box{
+
+transform:scale(.9);
+
+}
+
+.gift-btn{
+
+font-size:18px;
+
+padding:14px 28px;
+
+}
+
+}
+
+</style>
+
 </head>
 <body>
-    <!-- СТАРТОВАЯ КНОПКА -->
-    <button class="btn-start" id="startBtn">
-        <i>🐾</i> Нажми меня
-    </button>
 
-    <!-- ОСНОВНАЯ КАРТОЧКА -->
-    <div class="card" id="mainCard">
-        <div class="floating-hearts">
-            <span style="top: 10%; left: 5%;">🌸</span>
-            <span style="bottom: 15%; right: 8%;">🌷</span>
-            <span style="top: 30%; right: 12%;">🩷</span>
-            <span style="bottom: 25%; left: 10%;">✨</span>
-            <span style="top: 60%; left: 70%;">🌺</span>
-        </div>
+<div class="hearts" id="hearts"></div>
 
-        <div class="content">
-            <div class="greeting">
-                <span>🌸 Привет, именинник!</span>
-            </div>
-            <div class="sub-greeting">
-                🎀 сегодня твой особенный день 🎀
-            </div>
+<div class="card">
 
-            <!-- КАРТИНКА -->
-            <div class="card-image">
-                <img src="kit.webp" alt="Милый котёнок">
-            </div>
+    <div class="cat-title">🐱💖🐱</div>
 
-            <button class="btn-pink" id="celebrateBtn">
-                <i>🎂</i> Нажми на меня!
-            </button>
+    <h1>С Днём Рождения пупс!</h1>
 
-            <!-- ПОЗДРАВЛЕНИЕ С РОЗАМИ -->
-            <div class="birthday-message" id="birthdayMessage">
-                <span class="emoji-big">🎉🎈🎁</span>
-                <h2>С 16-летием тебя 🥳</h2>
-                <p>❤️ довольно простой подарок, но надеюсь тебе понравится ❤️</p>
-                
-                <!-- 101 РОЗА -->
-                <div class="roses-line">
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹
-                    🌹
-                </div>
+    <div class="age">16 🎂</div>
 
-                <!-- СЕРДЦЕ ИЗ РОЗ -->
-                <div class="rose-heart">
-                        ❤❤❤  ❤❤❤
-                      ❤❤❤❤❤❤❤❤❤
-                      ❤❤❤❤❤❤❤❤❤
-	                    ❤❤❤❤❤❤❤
-	                      ❤❤❤❤❤
-	                        ❤❤❤
-  	                          ❤
-                </div>
+    <div class="message">
 
-                <div style="margin-top: 12px; font-size: 2rem; letter-spacing: 6px;">
-                    🎀✨🩷✨🎀
-                </div>
-            </div>
+        Сегодня особенный день — тебе исполняется <b>16 лет!</b> 🎉<br><br>
 
-            <!-- МИЛЫЕ КОТЯТА -->
-            <div class="kittens" id="kittensContainer">
-                <div class="kitten-item">
-                    <span class="cat-emoji">🐱</span> Мур-мур!
-                </div>
-                <div class="kitten-item">
-                    <span class="cat-emoji">🐈</span> Ты лучшая!
-                </div>
-                <div class="kitten-item">
-                    <span class="cat-emoji">🐾</span> С днём рождения!
-                </div>
-                <div class="kitten-item">
-                    <span class="cat-emoji">😺</span> Ура!
-                </div>
-                <div class="kitten-item">
-                    <span class="cat-emoji">🐈‍⬛</span> Мяу! 🎂
-                </div>
-            </div>
-        </div>
+        Желаю, чтобы каждый день приносил тебе радость,
+        новые впечатления, море улыбок и только счастливые моменты. 💕
+
+        <br><br>
+
+        Пусть все мечты обязательно сбудутся,
+        рядом будут верные друзья,
+        а каждый новый день будет лучше предыдущего.
+
+        <br><br>
+
+        Оставайся такой же доброй,
+        красивой,
+        милой,
+        искренней и невероятной девушкой. 🌸
+
+        <br><br>
+
+        Пусть впереди тебя ждут только счастливые события,
+        море приятных сюрпризов,
+        любовь,
+        путешествия,
+        вдохновение
+        и бесконечное количество поводов улыбаться! ✨
+
     </div>
 
-    <script>
-        (function() {
-            const startBtn = document.getElementById('startBtn');
-            const mainCard = document.getElementById('mainCard');
-            const celebrateBtn = document.getElementById('celebrateBtn');
-            const birthdayMsg = document.getElementById('birthdayMessage');
-            const kittensContainer = document.getElementById('kittensContainer');
-            const body = document.body;
+    <div class="footer">
+        💗 С Днём Рождения! 💗
+    </div>
 
-            let isMusicPlaying = false;
-            let audio = null;
+    <!-- ========================= -->
+    <!-- КОНВЕРТ -->
+    <!-- ========================= -->
 
-            function playCelebrationMusic() {
-                try {
-                    if (audio) {
-                        audio.pause();
-                        audio.currentTime = 0;
-                    }
-                    audio = new Audio();
-                    audio.src = 'deti-online.com_-_happy-birthday-to-you.mp3';
-                    audio.volume = 0.7;
-                    audio.loop = false;
-                    audio.play();
-                    
-                    audio.onended = function() {
-                        isMusicPlaying = false;
-                    };
-                    
-                    isMusicPlaying = true;
-                } catch (e) {
-                    console.log('Ошибка музыки:', e);
-                }
+    <div class="envelope-container">
+
+        <h2 style="color:#ff4d93;margin-top:20px;">
+            💌 Для Даши
+        </h2>
+
+        <div class="envelope" onclick="openLetter()">
+
+            <div class="letter">
+
+                <h3>💕 Дорогая Даша 💕</h3>
+
+                <p>
+
+                    Поздравляю тебя с твоим прекрасным праздником!
+
+                    <br><br>
+
+                    Пусть этот год подарит тебе
+                    множество счастливых моментов,
+                    искренние улыбки,
+                    исполнение самых заветных желаний
+                    и людей,
+                    которые всегда будут рядом.
+
+                    <br><br>
+
+                    Никогда не переставай мечтать,
+                    ведь именно мечты делают жизнь ярче.
+
+                    <br><br>
+
+                    Ты заслуживаешь самого лучшего!
+
+                    ❤️
+
+                </p>
+
+            </div>
+
+            <div class="flap"></div>
+
+            <div class="body-envelope"></div>
+
+        </div>
+
+        <p class="hint">
+            Нажми на конверт 💌
+        </p>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- ПОДАРОК -->
+    <!-- ========================= -->
+
+    <div class="gift-section">
+
+        <h2 style="color:#ff4d93;">
+            🎁 Особый подарок
+        </h2>
+
+        <br>
+
+        <button class="gift-btn" onclick="openGift()">
+            🎀 Открыть подарок
+        </button>
+
+        <div class="gift-box" id="gift">
+
+            <div class="gift-lid"></div>
+
+            <div class="gift-base"></div>
+
+            <div class="gift-surprise" id="surprise">
+
+                <div class="cat">
+                    🐱💖
+                </div>
+
+                <h2 style="color:#ff4d93;">
+                    Сюрприз!
+                </h2>
+
+                <p style="margin-top:15px;line-height:1.8;">
+
+                    🌸 Пусть счастье всегда будет рядом.
+
+                    <br>
+
+                    💖 Любовь согревает сердце.
+
+                    <br>
+
+                    ✨ Все мечты обязательно исполняются.
+
+                    <br>
+
+                    🎂 Каждый день будет наполнен улыбками.
+
+                    <br><br>
+
+                    С 16-летием пупс!
+
+                    💕
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script>
+
+/* ======================================
+   САЛЮТ ПРИ ОТКРЫТИИ СТРАНИЦЫ
+====================================== */
+
+window.onload = function(){
+
+    launchFireworks();
+
+};
+
+/* ======================================
+   ФУНКЦИЯ САЛЮТА
+====================================== */
+
+function launchFireworks(){
+
+    const duration = 5000;
+
+    const end = Date.now() + duration;
+
+    (function frame(){
+
+        confetti({
+            particleCount:6,
+            angle:60,
+            spread:70,
+            origin:{x:0}
+        });
+
+        confetti({
+            particleCount:6,
+            angle:120,
+            spread:70,
+            origin:{x:1}
+        });
+
+        confetti({
+            particleCount:8,
+            spread:120,
+            origin:{
+                x:Math.random(),
+                y:Math.random()*0.5
             }
+        });
 
-            startBtn.addEventListener('click', function(e) {
-                startBtn.classList.add('hidden');
-                mainCard.classList.add('show');
-                body.classList.add('celebrate');
-                playCelebrationMusic();
+        if(Date.now() < end){
+            requestAnimationFrame(frame);
+        }
 
-                setTimeout(() => {
-                    if (!isMusicPlaying) {
-                        playCelebrationMusic();
-                    }
-                }, 400);
-            });
+    })();
 
-            celebrateBtn.addEventListener('click', function(e) {
-                if (!birthdayMsg.classList.contains('show')) {
-                    birthdayMsg.classList.add('show');
-                } else {
-                    birthdayMsg.classList.remove('show');
-                    setTimeout(() => {
-                        birthdayMsg.classList.add('show');
-                    }, 20);
-                }
+}
 
-                if (!kittensContainer.classList.contains('show')) {
-                    kittensContainer.classList.add('show');
-                } else {
-                    kittensContainer.classList.remove('show');
-                    setTimeout(() => {
-                        kittensContainer.classList.add('show');
-                    }, 20);
-                }
+/* ======================================
+   ЛЕТАЮЩИЕ СЕРДЕЧКИ
+====================================== */
 
-                celebrateBtn.style.transform = 'scale(0.94)';
-                celebrateBtn.style.boxShadow = '0 6px 20px rgba(255, 60, 110, 0.6)';
-                setTimeout(() => {
-                    celebrateBtn.style.transform = 'scale(1)';
-                    celebrateBtn.style.boxShadow = '0 12px 28px rgba(255, 80, 120, 0.3), 0 0 0 2px #ffb6c8 inset, 0 0 0 4px #ffeef2 inset';
-                }, 200);
+const hearts=document.getElementById("hearts");
 
-                celebrateBtn.innerHTML = '🎉 Ура! 🎉';
+function createHeart(){
 
-                if (!isMusicPlaying) {
-                    playCelebrationMusic();
-                } else {
-                    isMusicPlaying = false;
-                    setTimeout(() => {
-                        playCelebrationMusic();
-                    }, 150);
-                }
-            });
+    const heart=document.createElement("div");
 
-            document.addEventListener('click', function() {
-                if (mainCard.classList.contains('show') && !isMusicPlaying) {
-                    playCelebrationMusic();
-                }
-            }, { once: false });
+    heart.className="heart";
 
-            console.log('🌸 С днём рождения! Желаем счастья и милых котят! 🐱');
-        })();
-    </script>
+    const emojis=[
+        "💖",
+        "💕",
+        "💗",
+        "💝",
+        "🌸",
+        "✨"
+    ];
+
+    heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(18+Math.random()*25)+"px";
+
+    heart.style.animationDuration=(5+Math.random()*4)+"s";
+
+    hearts.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },9000);
+
+}
+
+setInterval(createHeart,300);
+
+/* ======================================
+   КОНВЕРТ
+====================================== */
+
+function openLetter(){
+
+    document
+    .querySelector(".envelope")
+    .classList
+    .toggle("open");
+
+}
+
+/* ======================================
+   ПОДАРОК
+====================================== */
+
+function openGift(){
+
+    const gift=document.getElementById("gift");
+
+    const surprise=document.getElementById("surprise");
+
+    gift.classList.add("gift-open");
+
+    setTimeout(()=>{
+
+        surprise.classList.add("show");
+
+    },600);
+
+    launchFireworks();
+
+    for(let i=0;i<35;i++){
+
+        setTimeout(()=>{
+
+            createHeart();
+
+        },i*80);
+
+    }
+
+}
+
+</script>
+<!-- ==========================================
+     КНОПКА ДЛЯ МУЗЫКИ
+========================================== -->
+
+<button id="musicBtn" class="gift-btn"
+style="
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:9999;
+padding:14px 22px;">
+🎵 Включить музыку
+</button>
+
+<audio id="bgMusic" loop>
+    <source src="deti-online.com_-_happy-birthday-to-you.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ==========================================
+     СПАСИБО
+========================================== -->
+
+<div id="thanksMessage"
+style="
+display:none;
+margin-top:50px;
+font-size:26px;
+font-weight:bold;
+color:#ff3f8e;
+animation:fadeThanks 2s;">
+💖 Спасибо, что открыла мою открытку! 💖
+<br><br>
+🌸 С Днём Рождения! 🌸
+</div>
+
+<style>
+
+@keyframes fadeThanks{
+
+0%{
+opacity:0;
+transform:translateY(40px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.sparkle{
+
+position:fixed;
+
+pointer-events:none;
+
+font-size:18px;
+
+animation:sparkleAnim 2.5s linear forwards;
+
+z-index:998;
+
+}
+
+@keyframes sparkleAnim{
+
+0%{
+
+opacity:0;
+
+transform:translateY(0) scale(.5);
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+opacity:0;
+
+transform:translateY(-180px) scale(1.6);
+
+}
+
+}
+
+</style>
+
+<script>
+
+/* =============================
+   МУЗЫКА
+============================= */
+
+const music=document.getElementById("bgMusic");
+
+const musicBtn=document.getElementById("musicBtn");
+
+let playing=false;
+
+musicBtn.onclick=function(){
+
+if(!playing){
+
+music.play();
+
+musicBtn.innerHTML="⏸ Музыка";
+
+playing=true;
+
+}else{
+
+music.pause();
+
+musicBtn.innerHTML="🎵 Включить музыку";
+
+playing=false;
+
+}
+
+};
+
+/* =============================
+   ЗВЁЗДОЧКИ
+============================= */
+
+setInterval(()=>{
+
+const star=document.createElement("div");
+
+star.className="sparkle";
+
+const icons=["✨","⭐","🌸","💖"];
+
+star.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+
+star.remove();
+
+},2500);
+
+},500);
+
+/* =============================
+   ПОДАРОК МОЖНО ОТКРЫТЬ 1 РАЗ
+============================= */
+
+let opened=false;
+
+function openGift(){
+
+if(opened)return;
+
+opened=true;
+
+const gift=document.getElementById("gift");
+
+const surprise=document.getElementById("surprise");
+
+gift.classList.add("gift-open");
+
+setTimeout(()=>{
+
+surprise.classList.add("show");
+
+},600);
+
+launchFireworks();
+
+for(let i=0;i<45;i++){
+
+setTimeout(()=>{
+
+createHeart();
+
+},i*70);
+
+}
+
+setTimeout(()=>{
+
+document.getElementById("thanksMessage").style.display="block";
+
+},1800);
+
+}
+
+</script>
+
 </body>
+
 </html>
+
